@@ -6,6 +6,7 @@
     </tr>
     <tr>
         <td>#1: Verificar que se puede crear objetos herederos de Soporte con  atributo $precio</td>
+        <td>#2: Crear clase Juego</td>        
     </tr>    
 </table>
 
@@ -16,8 +17,8 @@
         <th>Persona</th>
     </tr>
     <tr>
-        <td>Tarea</td>
-        <td>Persona</td>
+        <td>#2: Crear clase Juego</td>
+        <td>Andrés</td>
     </tr>    
 </table>
 
