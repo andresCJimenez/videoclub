@@ -4,7 +4,7 @@ class Soporte{
     static private const float IVA = 21;
     function __construct(
         public string $titulo,
-        public int $numero,
+        protected int $numero,
         private float $precio
     ){}
 
