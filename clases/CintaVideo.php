@@ -17,6 +17,7 @@ class CintaVideo extends Soporte{
     }
     public function muestraResumen(){
         $resumen = parent::muestraResumen().' | Duración: '.$this->getDuracion();
+        return $resumen;
     }
 }
 
