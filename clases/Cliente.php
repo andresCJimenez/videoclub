@@ -55,8 +55,8 @@ class Cliente{
         $puedeDevolver = false;
         $i =0;
         foreach($this->soportesAlquilados as $soporte){
-            foreach($soporte as $clave => $valor){
-                if ($soporte == $numSoporte){
+            foreach($soporte as $valor){
+                if ($valor == $numSoporte){
                     $puedeDevolver = true;
                     array_splice($this->soportesAlquilados,$i,1);
                     return $puedeDevolver;
@@ -67,7 +67,16 @@ class Cliente{
         }  
         return $puedeDevolver;          
     }
+    public function listarAlquileres(): void{
+        echo 'nº Alquileres:'.count($this->soportesAlquilados);
+        echo 'Alquileres:';
+        foreach($this->soportesAlquilados as $soporte){
+            foreach($soporte as $clave =>$valor){
+                echo $clave.'=>'.$valor;
+            }
 
+        }
+    }
 
 }
 
