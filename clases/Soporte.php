@@ -6,7 +6,14 @@ class Soporte{
         public string $titulo,
         protected int $numero,
         private float $precio
-    ){}
+    ){
+        if ($this->$numero < 0){
+            throw new Exception('Error: el número de soporte no puede ser negativo');
+        }    
+        if ($this->$precio < 0){
+            throw new Exception('Error: el precio  no puede ser negativo');
+        }            
+    }
 
     //Getters
     public function getPrecio(){
