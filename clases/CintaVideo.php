@@ -6,10 +6,11 @@ class CintaVideo extends Soporte{
     function __construct( 
         string $titulo,
         int $numero,
+        float $precio,
         private float $duracion
     ){
         //$this->precio = parent::getPrecio();
-        parent::__construct($titulo,$numero,parent::getPrecio());
+        parent::__construct($titulo,$numero,$precio);
     }
     //Getters
     public function getDuracion(){

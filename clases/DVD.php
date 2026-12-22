@@ -3,11 +3,12 @@
 class DVD extends Soporte{
     function __construct(
         string $titulo, 
-        int $numero, 
+        int $numero,
+        float $precio,
         public string $idiomas,
         private string $formatoPantalla
     ){
-        parent::__construct($titulo,$numero,parent::getPrecio());
+        parent::__construct($titulo,$numero,$precio);
     }
 
     public function getFormatoPantalla(){

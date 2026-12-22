@@ -9,10 +9,10 @@ class Juego extends Soporte{
         private int $minNumJugadores,
         private int $maxNumJugadores
     ){
-        if ($this->minNumJugadores > $this->$maxNumJugadores){
+        if ($this->minNumJugadores > $this->maxNumJugadores){
             throw new Exception('Error: el mínimo de jugadores debe ser menor que el máximo de jugadores');
         }
-        if ($this->$minNumJugadores < 0 || $this->$maxNumJugadores <0){
+        if ($this->minNumJugadores < 0 || $this->maxNumJugadores <0){
             throw new Exception('Error: el número de jugadores no puede ser negativo');
         }       
         parent::__construct($titulo,$numero,$precio);
@@ -29,7 +29,7 @@ class Juego extends Soporte{
 
     }
     public function muestraResumen(){
-        $resumen = parent::muestraResumen().' '.$this->muestraJugadoresPosibles();
+        $resumen = parent::muestraResumen().' | '.$this->muestraJugadoresPosibles();
         return $resumen;
     }
 }
