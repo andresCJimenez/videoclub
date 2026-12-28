@@ -1,18 +1,13 @@
 <?php
 
 class Cliente{
+    // Contador de clientes creados. El primer cliente tiene el número 1
     private static int $contadorCliente = 0;
+    private int $numeroCliente = 0;
+    // Total de alquileres realizados por el cliente
     private int $numSoportesAlquilados = 0;
     private array $soportesAlquilados = [];
-    private int $numeroCliente = 0;
-    /**
-     * 
-     * @param string $nombre
-     * @param int $maxAlquilerConcurrente
-     * El constructor de cliente aumenta el contador de objetos de la clase Cliente
-     * El nº identificador de cada objeto lo obtiene en base al contador de la clase private static int $contadorCliente
-     * El identificador del primer cliente valdrá 0. Es como las posiciones de un array.
-     */
+
     function __construct(
         public string $nombre,
         private int $maxAlquilerConcurrente = 3
@@ -22,40 +17,42 @@ class Cliente{
     }
 
     //Getters
-   public function getNombre(){
+    public function getNombre(){
         return $this->nombre;
-    }    
+    }
     public function getNumero(){
         return $this->numeroCliente;
     }
     public function getNumSoportesAlquilados(){
         return $this->numSoportesAlquilados;
-    }  
+    }
+
     //Setters
-        public function setNumero($numero){
+    public function setNumero($numero){
         $this->numeroCliente = $numero;
     }
-    
+
     //Otras funciones
-    public function tieneAlquilado(Soporte $a):bool{
-        $tieneAlquilado = false;
+    public function muestraResumen(): void{
+        echo "<br>Cliente: ".$this->nombre." | Alquileres actuales: ".count($this->soportesAlquilados);
+    }
+
+    public function tieneAlquilado(Soporte $s): bool{
         foreach($this->soportesAlquilados as $soporte){
-            if ($soporte == $a){
-                $tieneAlquilado = true;
-                return $tieneAlquilado;
+            if ($soporte->getNumero() == $s->getNumero()){
+                return true;
             }
         }
-        return $tieneAlquilado;
+        return false;
     }
-    public function alquilar(Soporte $s): bool {
-        //Por defecto puedeAlquilar es falso. 
-        // Si se pasan los dos controles, $puedeAlquilar es verdadero.
+
+    public function alquilar(Soporte $s): bool{
         if ($this->tieneAlquilado($s)){
             echo "<br>El cliente ya tiene alquilado el soporte ".$s->titulo;
             return false;
         }
         if (count($this->soportesAlquilados) >= $this->maxAlquilerConcurrente){
-            echo "<br>Este cliente tiene ".count($this->soportesAlquilados)." elementos alquilados. No puede alquilar más hasta que no devuelva algo";
+            echo "<br>Este cliente tiene ".count($this->soportesAlquilados)." elementos alquilados. No puede alquilar más en este videoclub hasta que no devuelva algo";
             return false;
         }
         $this->soportesAlquilados[] = $s;
@@ -63,6 +60,7 @@ class Cliente{
         echo "<br>Alquilado soporte a: ".$this->nombre."<br>".$s->muestraResumen();
         return true;
     }
+
     public function devolver(int $numSoporte): bool{
         foreach($this->soportesAlquilados as $i => $soporte){
             if ($soporte->getNumero() == $numSoporte){
@@ -72,15 +70,20 @@ class Cliente{
             }
         }
         echo "<br>No se ha podido encontrar el soporte en los alquileres de este cliente";
-        return false;       
+        return false;
     }
+
     public function listarAlquileres(): void{
-        echo "<br>El cliente tiene ".count($this->soportesAlquilados)." soportes alquilados";
+        $total = count($this->soportesAlquilados);
+        if ($total == 0){
+            echo "<br>Este cliente no tiene alquilado ningún elemento";
+            return;
+        }
+        echo "<br>El cliente tiene ".$total." soportes alquilados";
         foreach($this->soportesAlquilados as $soporte){
             echo "<br>".$soporte->muestraResumen();
         }
     }
-
 }
 
 ?>

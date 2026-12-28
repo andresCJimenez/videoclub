@@ -2,18 +2,18 @@
 include_once "autoload.php";
 
 // instanciamos un par de objetos cliente
-$cliente1 = new Cliente("pepito");
-$cliente2 = new Cliente("juan");
+$cliente1 = new Cliente("Bruce Wayne");
+$cliente2 = new Cliente("Clark Kent");
 
 // mostramos el número de cada cliente creado
 echo "<br>El identificador del cliente 1 es: " . $cliente1->getNumero();
 echo "<br>El identificador del cliente 2 es: " . $cliente2->getNumero();
 
-// instanciamos algunos soportes
-$soporte1 = new CintaVideo("Los cazafantasmas",3.5, 107);
-$soporte2 = new Juego("The Last of Us Part II",49.99, "PS4", 1, 1);
-$soporte3 = new DVD("Origen", 24, "es,en,fr", "16:9");
-$soporte4 = new DVD("El Imperio Contraataca", 4,"es,en", "16:9");
+// instanciamos algunos soportes (números 1, 2, 3 y 4)
+$soporte1 = new CintaVideo("Los cazafantasmas", 3.5, 107);
+$soporte2 = new Juego("The Last of Us Part II", 49.99, "PS4", 1, 1);
+$soporte3 = new DVD("Origen", 15, "es,en,fr", "16:9");
+$soporte4 = new DVD("El Imperio Contraataca", 3, "es,en", "16:9");
 
 // alquilamos algunos soportes
 $cliente1->alquilar($soporte1);
@@ -24,9 +24,9 @@ $cliente1->alquilar($soporte3);
 $cliente1->alquilar($soporte1);
 // el cliente tiene 3 soportes en alquiler como máximo: este no lo puede alquilar
 $cliente1->alquilar($soporte4);
-// este soporte no lo tiene alquilado
+// este soporte (nº 4) no lo tiene alquilado
 $cliente1->devolver(4);
-// devolvemos un soporte que no está alquilado (número 2)
+// devolvemos un soporte que sí tiene alquilado (nº 2)
 $cliente1->devolver(2);
 // alquilamos otro soporte
 $cliente1->alquilar($soporte4);
