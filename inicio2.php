@@ -2,8 +2,8 @@
 include_once "autoload.php";
 
 // instanciamos un par de objetos cliente
-$cliente1 = new Cliente("pepito", 23);
-$cliente2 = new Cliente("juan", 33);
+$cliente1 = new Cliente("pepito");
+$cliente2 = new Cliente("juan");
 
 // mostramos el número de cada cliente creado
 echo "<br>El identificador del cliente 1 es: " . $cliente1->getNumero();
