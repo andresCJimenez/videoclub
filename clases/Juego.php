@@ -16,9 +16,12 @@ class Juego extends Soporte{
             throw new Exception('Error: el número de jugadores no puede ser negativo');
         }       
         parent::__construct($titulo,$numero,$precio);
+        Soporte::$numeroSoporte++;
     }
     //Getters
-
+    public static function getNumeroSoporte(){
+        parent::getNumeroSoporte();
+    }  
     //Otras funciones
     public function muestraJugadoresPosibles(){
         if ($this->minNumJugadores == $this->maxNumJugadores){

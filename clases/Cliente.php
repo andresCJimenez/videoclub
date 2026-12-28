@@ -1,21 +1,30 @@
 <?php
 
 class Cliente{
+    private static int $numeroCliente = 0;
     private int $numSoportesAlquilados = 0;
     private array $soportesAlquilados = [];
     function __construct(
         public string $nombre,
         private int $numero,
         private int $maxAlquilerConcurrente = 3
-    ){}
+    ){
+        self::$numeroCliente++;
+    }
 
     //Getters
+   public function getNombre(){
+        return $this->nombre;
+    }    
     public function getNumero(){
-        return $this->numero;
+        return self::$numeroCliente;
     }
     public function getNumSoportesAlquilados(){
         return $this->numSoportesAlquilados;
-    }    
+    }  
+    public static function getNumeroCliente(){
+        return self::$numeroCliente;
+    }       
 
     //Setters
         public function setNumero($numero){

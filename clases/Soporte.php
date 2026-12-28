@@ -1,6 +1,7 @@
 <?php
 
 class Soporte{
+    protected static int $numeroSoporte =0;
     private const IVA = 21;
     function __construct(
         public string $titulo,
@@ -24,7 +25,10 @@ class Soporte{
     }
     public function getNumero(){
         return $this->numero;
-    }        
+    }   
+    public static function getNumeroSoporte(){
+        return Soporte::$numeroSoporte;
+    }     
     //Otras funciones
     public function muestraResumen(){
         return 'Título: '. $this->titulo.' | Número: '. $this->numero.' | Precio: '. $this->precio.' | Precio con IVA: '.$this->getPrecioConIVA();
