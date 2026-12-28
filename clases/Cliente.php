@@ -1,15 +1,24 @@
 <?php
 
 class Cliente{
-    private static int $numeroCliente = 0;
+    private static int $contadorCliente = 0;
     private int $numSoportesAlquilados = 0;
     private array $soportesAlquilados = [];
+    private int $numeroCliente = 0;
+    /**
+     * 
+     * @param string $nombre
+     * @param int $maxAlquilerConcurrente
+     * El constructor de cliente aumenta el contador de objetos de la clase Cliente
+     * El nº identificador de cada objeto lo obtiene en base al contador de la clase private static int $contadorCliente
+     * El identificador del primer cliente valdrá 0. Es como las posiciones de un array.
+     */
     function __construct(
         public string $nombre,
-        private int $numero,
         private int $maxAlquilerConcurrente = 3
     ){
-        self::$numeroCliente++;
+        self::$contadorCliente++;
+        $this->numeroCliente = self::$contadorCliente;
     }
 
     //Getters
@@ -17,7 +26,7 @@ class Cliente{
         return $this->nombre;
     }    
     public function getNumero(){
-        return self::$numeroCliente;
+        return $this->numeroCliente;
     }
     public function getNumSoportesAlquilados(){
         return $this->numSoportesAlquilados;
@@ -28,7 +37,7 @@ class Cliente{
 
     //Setters
         public function setNumero($numero){
-        $this->numero = $numero;
+        $this->numeroCliente = $numero;
     }
     
     //Otras funciones
