@@ -3,7 +3,6 @@
 class Juego extends Soporte{
     function __construct(
         string $titulo, 
-        int $numero, 
         float $precio, 
         public string $consola,
         private int $minNumJugadores,
@@ -15,12 +14,11 @@ class Juego extends Soporte{
         if ($this->minNumJugadores < 0 || $this->maxNumJugadores <0){
             throw new Exception('Error: el número de jugadores no puede ser negativo');
         }       
-        parent::__construct($titulo,$numero,$precio);
-        Soporte::$numeroSoporte++;
+        parent::__construct($titulo,$precio);
     }
     //Getters
-    public static function getNumeroSoporte(){
-        parent::getNumeroSoporte();
+    public function getNumeroSoporte(){
+        parent::getNumero();
     }  
     //Otras funciones
     public function muestraJugadoresPosibles(){

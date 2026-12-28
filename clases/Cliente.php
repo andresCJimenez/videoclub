@@ -31,10 +31,6 @@ class Cliente{
     public function getNumSoportesAlquilados(){
         return $this->numSoportesAlquilados;
     }  
-    public static function getNumeroCliente(){
-        return self::$numeroCliente;
-    }       
-
     //Setters
         public function setNumero($numero){
         $this->numeroCliente = $numero;
