@@ -1,5 +1,7 @@
 <?php
+namespace Dwes\ProyectoVideoclub;
 
+include_once __DIR__ . "/Soporte.php";
 class Cliente{
     // Contador de clientes creados. El primer cliente tiene el número 1
     private static int $contadorCliente = 0;
@@ -46,19 +48,19 @@ class Cliente{
         return false;
     }
 
-    public function alquilar(Soporte $s): bool{
+    public function alquilar(Soporte $s): Cliente{
         if ($this->tieneAlquilado($s)){
             echo "<br>El cliente ya tiene alquilado el soporte ".$s->titulo;
-            return false;
+            return $this;
         }
         if (count($this->soportesAlquilados) >= $this->maxAlquilerConcurrente){
             echo "<br>Este cliente tiene ".count($this->soportesAlquilados)." elementos alquilados. No puede alquilar más en este videoclub hasta que no devuelva algo";
-            return false;
+            return $this;
         }
         $this->soportesAlquilados[] = $s;
         $this->numSoportesAlquilados++;
         echo "<br>Alquilado soporte a: ".$this->nombre."<br>".$s->muestraResumen();
-        return true;
+        return $this;
     }
 
     public function devolver(int $numSoporte): bool{

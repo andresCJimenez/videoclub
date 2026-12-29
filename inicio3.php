@@ -1,5 +1,7 @@
 <?php
-include_once "autoload.php";
+include_once __DIR__ . "/Dwes/ProyectoVideoclub/Videoclub.php";
+
+use Dwes\ProyectoVideoclub\Videoclub;
 
 $vc = new Videoclub("Severo 8A");
 
@@ -19,12 +21,12 @@ $vc->listarProductos();
 $vc->incluirSocio("Amancio Ortega", 2);
 $vc->incluirSocio("Pablo Picasso");
 
-$vc->alquilaSocioProducto(1, 2);
-$vc->alquilaSocioProducto(1, 3);
+$vc->alquilaSocioProducto(1, 2)
+    ->alquilaSocioProducto(1, 3)
 // alquilo otra vez el soporte 2 al socio 1: no debe dejarme porque ya lo tiene
-$vc->alquilaSocioProducto(1, 2);
+    ->alquilaSocioProducto(1, 2)
 // alquilo el soporte 6 al socio 1: no se puede porque tiene 2 alquileres como máximo
-$vc->alquilaSocioProducto(1, 6);
+    ->alquilaSocioProducto(1, 6);
 
 // listamos los socios
 $vc->listarSocios();

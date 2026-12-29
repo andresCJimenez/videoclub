@@ -1,5 +1,13 @@
 <?php
-include_once "autoload.php";
+include_once __DIR__ . "/Dwes/ProyectoVideoclub/Cliente.php";
+include_once __DIR__ . "/Dwes/ProyectoVideoclub/CintaVideo.php";
+include_once __DIR__ . "/Dwes/ProyectoVideoclub/Juego.php";
+include_once __DIR__ . "/Dwes/ProyectoVideoclub/DVD.php";
+
+use Dwes\ProyectoVideoclub\CintaVideo;
+use Dwes\ProyectoVideoclub\Cliente;
+use Dwes\ProyectoVideoclub\DVD;
+use Dwes\ProyectoVideoclub\Juego;
 
 // instanciamos un par de objetos cliente
 $cliente1 = new Cliente("Bruce Wayne");
@@ -16,14 +24,13 @@ $soporte3 = new DVD("Origen", 15, "es,en,fr", "16:9");
 $soporte4 = new DVD("El Imperio Contraataca", 3, "es,en", "16:9");
 
 // alquilamos algunos soportes
-$cliente1->alquilar($soporte1);
-$cliente1->alquilar($soporte2);
-$cliente1->alquilar($soporte3);
+$cliente1->alquilar($soporte1)
+        ->alquilar($soporte2)
+        ->alquilar($soporte3);
 
 // intentamos alquilar de nuevo un soporte que ya tiene alquilado
-$cliente1->alquilar($soporte1);
-// el cliente tiene 3 soportes en alquiler como máximo: este no lo puede alquilar
-$cliente1->alquilar($soporte4);
+$cliente1->alquilar($soporte1)
+        ->alquilar($soporte4);
 // este soporte (nº 4) no lo tiene alquilado
 $cliente1->devolver(4);
 // devolvemos un soporte que sí tiene alquilado (nº 2)

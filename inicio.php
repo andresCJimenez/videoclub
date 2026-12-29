@@ -1,5 +1,11 @@
 <?php
-include_once "autoload.php";
+include_once __DIR__ . "/Dwes/ProyectoVideoclub/CintaVideo.php";
+include_once __DIR__ . "/Dwes/ProyectoVideoclub/DVD.php";
+include_once __DIR__ . "/Dwes/ProyectoVideoclub/Juego.php";
+
+use Dwes\ProyectoVideoclub\CintaVideo;
+use Dwes\ProyectoVideoclub\DVD;
+use Dwes\ProyectoVideoclub\Juego;
 
 echo "<h2>CintaVideo</h2>";
 $miCinta = new CintaVideo("Los cazafantasmas", 3.5, 107);

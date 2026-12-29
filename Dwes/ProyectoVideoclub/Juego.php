@@ -1,5 +1,8 @@
 <?php
+namespace Dwes\ProyectoVideoclub;
+use Exception;
 
+include_once __DIR__ . "/Soporte.php";
 class Juego extends Soporte{
     function __construct(
         string $titulo,

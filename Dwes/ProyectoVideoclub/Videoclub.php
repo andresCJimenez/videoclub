@@ -1,4 +1,13 @@
 <?php
+namespace Dwes\ProyectoVideoclub;
+use Exception;
+
+include_once __DIR__ . "/Soporte.php";
+include_once __DIR__ . "/CintaVideo.php";
+include_once __DIR__ . "/DVD.php";
+include_once __DIR__ . "/Juego.php";
+include_once __DIR__ . "/Cliente.php";
+
 class Videoclub{
     private array $productos = [];
     private array $socios = [];
@@ -96,7 +105,7 @@ class Videoclub{
     }
 
     //Alquiler
-    public function alquilaSocioProducto(int $numeroCliente, int $numeroSoporte): bool{
+    public function alquilaSocioProducto(int $numeroCliente, int $numeroSoporte): Videoclub{
         try{
             $socio = $this->buscarSocio($numeroCliente);
             if ($socio === null){
@@ -106,11 +115,11 @@ class Videoclub{
             if ($soporte === null){
                 throw new Exception("Producto no encontrado");
             }
-            return $socio->alquilar($soporte);
+            $socio->alquilar($soporte);
         } catch(Exception $e){
             echo "<br>".$e->getMessage();
-            return false;
         }
+        return $this;
     }
 }
 
