@@ -15,7 +15,7 @@ class DVD extends Soporte{
         return $this->formatoPantalla;
     }
 
-    public function muestraResumen(){
+    public function muestraResumen(): string{
         return parent::muestraResumen().' | Idiomas: '.$this->idiomas.' | Formato pantalla: '.$this->getFormatoPantalla();
     }
 }

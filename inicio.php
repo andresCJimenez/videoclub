@@ -1,13 +1,6 @@
 <?php
 include_once "autoload.php";
 
-echo "<h2>Soporte</h2>";
-$soporte1 = new Soporte("Tenet", 3);
-echo "<strong>" . $soporte1->titulo . "</strong>";
-echo "<br>Precio: " . $soporte1->getPrecio() . " euros";
-echo "<br>Precio IVA incluido: " . $soporte1->getPrecioConIVA() . " euros";
-echo "<br>" . $soporte1->muestraResumen();
-
 echo "<h2>CintaVideo</h2>";
 $miCinta = new CintaVideo("Los cazafantasmas", 3.5, 107);
 echo "<strong>" . $miCinta->titulo . "</strong>";

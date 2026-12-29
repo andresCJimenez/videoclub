@@ -1,6 +1,6 @@
 <?php
 
-class Soporte{
+abstract class Soporte implements Resumible{
     private const IVA = 21;
     // Contador de objetos creados (se comparte entre todos los soportes)
     private static int $contadorSoporte = 0;
@@ -30,7 +30,7 @@ class Soporte{
     }
 
     //Otras funciones
-    public function muestraResumen(){
+    public function muestraResumen(): string{
         return 'Título: '.$this->titulo.' | Número: '.$this->getNumero().' | Precio: '.$this->getPrecio().' | Precio con IVA: '.$this->getPrecioConIVA();
     }
 }

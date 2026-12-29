@@ -13,7 +13,7 @@ class CintaVideo extends Soporte{
         return $this->duracion;
     }
 
-    public function muestraResumen(){
+    public function muestraResumen(): string{
         return parent::muestraResumen().' | Duración: '.$this->getDuracion().' minutos';
     }
 }

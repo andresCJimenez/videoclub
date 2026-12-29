@@ -28,7 +28,7 @@ class Juego extends Soporte{
         return 'De '.$this->minNumJugadores.' a '.$this->maxNumJugadores.' jugadores';
     }
 
-    public function muestraResumen(){
+    public function muestraResumen(): string{
         return parent::muestraResumen().' | Juego para: '.$this->consola.' | '.$this->muestraJugadoresPosibles();
     }
 }
